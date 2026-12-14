@@ -1,69 +1,130 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+import {Community, WhyChooseUs} from "./community";
+import Image from "next/image";
+import {useRef,useState} from "react";
+import {ArrowRight, ArrowUpRight, ArrowLeft, Download, ShieldCheck, Landmark, IndianRupee, BadgeCheck, Menu, X, ChevronDown, Store, UserRound} from "lucide-react";
+
+const slides = [
+  ["Digital Banking", "Services", "Our trusted financial services bring essential banking services to stores near you."],
+  ["Education Fee", "Payment", "Pay school and college fees from your phone with QuickSettle Prime."],
+  ["Business", "Loan", "Apply online for financing to grow your business."],
+  ["Domestic Money", "Transfer", "Help customers send money to bank accounts across India."],
+  ["Aadhaar Enabled", "Payments", "Use Aadhaar to check balances and withdraw cash at a nearby store."],
+  ["Bill Payments", "& Recharges", "Manage household bills and mobile recharges in one place."]
+];
+type Service = [string,string,string];
+const prime: Service[] = [
+  ["Utility Bill Payments","utility-bill-payments","Pay electricity, water and mobile bills."],
+  ["Education Fees","education-fee-payment","Cover tuition, transport and admission fees."],
+  ["Travel Services","travel-services","Plan flights, bus trips and hotel stays."],
+  ["Loans","loans","Explore personal and business financing."],
+  ["Insurance","insurance-services","Find life, health, travel and motor cover."],
+  ["Wealth Services","wealth-services","Explore equities and SIPs with Axis Securities."],
+  ["FASTag","fastag","Order a tag or top up before a trip."],
+  ["Municipal Tax","municipal-tax","Pay local taxes from your phone."]
+];
+const business: Service[] = [
+  ["Money Transfer","domestic-money-transfer","Send funds to accounts across India."],
+  ["Micro ATM","micro-atm","Offer cash withdrawals at your store."],
+  ["Aadhaar Banking","aadhaar-enabled-payment-system","Check balances and provide cash with AePS."],
+  ["Travel Services","travel-services","Book tickets and stays for customers."],
+  ["Insurance","insurance-services","Help customers find insurance cover."],
+  ["Utility Payments","utility-bill-payments","Collect bills and process recharges."],
+  ["Credit Card Bills","credit-card-bill-payment","Accept credit card repayments."],
+  ["PAN Card Services","pan-card-services","Assist walk-in customers with PAN applications."]
+];
+const partners = ["axis-bank","razorpay","airtel-payments-bank","rbl-bank","red-bus","bharat-connect"];
+
+export default function Home(){
+  const [index,slide] = useState(0);
+  const [biz,switchTo] = useState(false);
+  const [menu,toggle] = useState(false);
+  const [open,dropdown] = useState("");
+  const [title,accent,copy] = slides[index];
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [detail, setDetail] = useState({title:"", body:""});
+  function showDetail(title:string, body:string) {
+    setDetail({title,body});
+    dialog.current?.showModal();
+  }
+  const logo = <Image src="/logo.jpeg" alt="QuickSettle — Payments Made Simple" width={187} height={64}/>;
+  return <div onClick={()=>dropdown("")} onKeyDown={e=>{if(e.key==="Escape"){dropdown("");toggle(false)}}}>
+    <header><div className="wrap bar">
+      <a href="#home">{logo}</a>
+      <nav className={menu?"show":""} onClick={()=>toggle(false)}>
+        <a href="#home" className="active">Home</a>
+        {[prime,business].map((list,i)=>{
+          const label=i?"Businesses":"Prime Customer";
+          return <div className="group" key={label}>
+            <button aria-expanded={open===label} onClick={e=>{e.stopPropagation();dropdown(open===label?"":label)}}>{label}<ChevronDown size={15}/></button>
+            {open===label&&<div className="drop">
+              <a href="#services" onClick={()=>switchTo(!!i)}>All services <ArrowRight size={16}/></a>
+              {list.map(([name,path,description])=><button key={path} onClick={()=>showDetail(name,description)}>{name}</button>)}
+            </div>}
+          </div>
+        })}
+        <button onClick={()=>showDetail("Loans",prime[3][2])}>Loans</button>
+        <a href="#company">Company</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+      <button className="btn login" onClick={()=>showDetail("QuickSettle Login","Sign-in is unavailable in this demo. You can explore all services without an account.")}>Login <ArrowUpRight size={18}/></button>
+      <button className="mobile" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button>
+    </div></header>
+    <main id="home">
+      <section className="hero"><div className="wrap split">
+        <div className="intro">
+          <div className="tag"><ShieldCheck size={18}/> Payments Made Simple</div>
+          <div key={index} className="enter" aria-live="polite">
+            <h1>{title}<br/><em>{accent}</em></h1>
+            <p>{copy}</p>
+            <div className="actions"><button className="btn" onClick={()=>showDetail(index ? title+" "+accent : "QuickSettle Prime",index ? copy : "App downloads are unavailable in this demo.")}>{index?"Learn More":"Download Now"}{index?<ArrowUpRight/>:<Download/>}</button>
+            <a href="#services">Explore Services <ArrowRight/></a></div>
+          </div>
+          <div className="controls">
+            <button aria-label="Previous slide" onClick={()=>slide((index+5)%6)}><ArrowLeft/></button>
+            {slides.map(([t],i)=><button key={t} aria-label={t} aria-pressed={i===index} onClick={()=>slide(i)} className="dot"/>)}
+            <button aria-label="Next slide" onClick={()=>slide((index+1)%6)}><ArrowRight/></button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="art" aria-hidden="true">
+          <div className="orbit"/><div className="disc"/>
+          <Image className="portrait" src="/portrait.webp" width={909} height={1254} priority alt=""/>
+          <span className="bank"><Landmark/></span><span className="coin"><IndianRupee/></span>
+          <span className="payment"><BadgeCheck/><b>Payment Successful<small>₹2,500.00</small></b></span>
+          <span className="secure"><ShieldCheck/>Secure Banking</span>
         </div>
-      </main>
-    </div>
-  );
+      </div></section>
+      <section id="services" className="wrap services">
+        <div className="row"><h2>Our <em>Services</em></h2>
+          <div className="tabs">{["Prime Customer","Businesses"].map((name,i)=><button key={name} aria-pressed={biz===!!i} onClick={()=>switchTo(!!i)}>{i?<Store/>:<UserRound/>}{name}</button>)}</div>
+        </div>
+        <div className="grid" key={String(biz)}>{(biz?business:prime).map(([name,path,description],i)=>
+          <button key={path} className="card" style={{animationDelay:i*55+"ms"}} onClick={()=>showDetail(name,description)}>
+            <span className="service-art" aria-hidden="true">
+              <span style={{backgroundPosition: (i%4)*100/3+"% "+(Math.floor(i/4)+(biz?2:0))*100/3+"%"}}/>
+            </span>
+            <ArrowUpRight aria-hidden="true"/>
+            <h3>{name}</h3><p>{description}</p>
+          </button>)}</div>
+      </section>
+      <WhyChooseUs/>
+      <section id="company"><div className="wrap row"><div><h2>About <em>QuickSettle</em></h2>
+        <p>QuickSettle brings everyday payments, travel bookings and banking services together for customers and local businesses.</p>
+        <a href="#why">Why choose QuickSettle? <ArrowRight/></a></div>
+        <div><h2>QuickSettle <em>Prime</em></h2><p>Pay bills, book travel and manage everyday payments with the QuickSettle Prime app.</p><a href="#services">Explore services <ArrowRight/></a></div>
+      </div></section>
+      <section className="wrap partners"><h2>Our <em>Partners</em></h2><div>{partners.map(name=><Image key={name} alt={name.replaceAll("-"," ")} src={"/"+name+".png"} width={144} height={64}/>)}</div></section>
+      <Community showDetail={showDetail}/>
+    </main>
+    <dialog ref={dialog} aria-labelledby="detail-title" onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close()}}>
+      <article>
+        <button aria-label="Close details" onClick={()=>dialog.current?.close()}><X/></button>
+        <h2 id="detail-title">{detail.title}</h2>
+        <p>{detail.body}</p>
+        <button className="btn" onClick={()=>dialog.current?.close()}>Back to QuickSettle</button>
+      </article>
+    </dialog>
+    <footer><div className="wrap bar">{logo}<a href="#why">Why Choose Us</a><a href="#testimonials">Testimonials</a><a href="#blogs">Blogs</a><a href="#contact">Contact Us</a><a href="#home">Back to top ↑</a></div></footer>
+  </div>
 }
