@@ -59,7 +59,7 @@ export default function Home(){
 
     const timer = window.setInterval(()=>{
       if (!document.hidden && !dialog.current?.open) slide(i=>(i+1)%slides.length);
-    },6000);
+    },3000);
     return ()=>window.clearInterval(timer);
   },[playing,index]);
 
