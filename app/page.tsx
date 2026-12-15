@@ -118,7 +118,7 @@ export default function Home(){
           <span className="secure"><ShieldCheck/>{badge}</span>
         </div>
       </div></section>
-      <section id="services" className="wrap services">
+      <section id="services" className="services"><div className="wrap">
         <div className="row"><h2>Our <em>Services</em></h2>
           <div className="tabs">{["Prime Customer","Businesses"].map((name,i)=><button key={name} aria-pressed={biz===!!i} onClick={()=>switchTo(!!i)}>{i?<Store/>:<UserRound/>}{name}</button>)}</div>
         </div>
@@ -130,14 +130,14 @@ export default function Home(){
             <ArrowUpRight aria-hidden="true"/>
             <h3>{name}</h3><p>{description}</p>
           </button>)}</div>
-      </section>
+      </div></section>
       <WhyChooseUs/>
       <section id="company"><div className="wrap row"><div><h2>About <em>QuickSettle</em></h2>
         <p>QuickSettle brings everyday payments, travel bookings and banking services together for customers and local businesses.</p>
         <a href="#why">Why choose QuickSettle? <ArrowRight/></a></div>
         <div><h2>QuickSettle <em>Prime</em></h2><p>Pay bills, book travel and manage everyday payments with the QuickSettle Prime app.</p><a href="#services">Explore services <ArrowRight/></a></div>
       </div></section>
-      <section className="wrap partners"><h2>Our <em>Partners</em></h2><div>{partners.map(name=><Image key={name} alt={name.replaceAll("-"," ")} src={"/"+name+".png"} width={144} height={64}/>)}</div></section>
+      <section className="partners"><div className="wrap"><h2>Our <em>Partners</em></h2><div className="partners-logos">{partners.map(name=><Image key={name} alt={name.replaceAll("-"," ")} src={"/"+name+".png"} width={144} height={64}/>)}</div></div></section>
       <Community showDetail={showDetail}/>
     </main>
     <dialog ref={dialog} aria-labelledby="detail-title" onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close()}}>
@@ -151,7 +151,7 @@ export default function Home(){
     <footer>
       <div className="wrap foot-grid">
         <div className="identity">
-          <a href="#home">{logo}</a>
+          <a href="#home" className="foot-brand">{logo}</a>
           <p>Everyday payments and banking for individuals and local businesses.</p>
           <div className="socials">
             {[
@@ -173,7 +173,7 @@ export default function Home(){
           <h3>{i?"Businesses":"Prime Customer"}</h3>
           {list.map(([name,path,description])=><button key={path} onClick={()=>showDetail(name,description)}>{name}</button>)}
         </div>)}
-        <div><h3>Get in touch</h3>
+        <div className="foot-contact"><h3>Get in touch</h3>
           <address>
             <span><MapPin/>QuickSettle, 3rd Floor,<br/>42 Example Plaza, Madhapur,<br/>Hyderabad, Telangana 500081</span>
             <span><Mail/>hello@quicksettle.example</span>
@@ -185,7 +185,7 @@ export default function Home(){
       <div className="wrap credits">
         <span>© 2026 QuickSettle. All rights reserved.</span>
         <span>Designed by <a href="https://sunseaz.com" target="_blank" rel="noopener noreferrer">Sunseaz <ArrowUpRight size={15}/></a></span>
-        <a href="#home">Back to top <ArrowUp size={16}/></a>
+        <a href="#home" className="back-top">Back to top <ArrowUp size={16}/></a>
       </div>
     </footer>
   </div>
