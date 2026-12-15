@@ -43,6 +43,7 @@ p{color:#53627a;line-height:1.65}
 @media(max-width:410px){.hero .actions{gap:8px}.hero .actions>*{padding-inline:9px}}
 .actions svg,.controls svg,.tabs svg{width:19px;height:19px}
 .controls{gap:5px}
+.hero .controls svg+svg{display:none}
 .controls button:not(.dot){width:38px;height:38px;border-radius:50%;border:1px solid #cddaf0;background:#ffffffaa}
 .controls button:first-child{margin-right:10px}
 .controls button:last-child{margin-left:10px}
@@ -144,13 +145,18 @@ nav.show{display:grid;position:absolute;top:100%;left:0;background:white;width:1
 }
 @media(max-width:780px){
 .split,.row{flex-direction:column}
-.intro{width:100%;text-align:center;padding:38px 0 0}
+.hero .split{padding-top:38px;text-align:center}
+.intro{display:contents}
+.intro .enter{width:100%}
+.hero .controls button:has(svg+svg) svg:first-child{display:none}
+.hero .controls svg+svg{display:block}
+.hero .controls{order:1;width:100%;padding:22px 0;position:relative}
 h1{font-size:clamp(36px,10vw,58px);margin:16px 0}
 .intro p{margin:auto;font-size:16px}
 .actions,.controls{justify-content:center}
 .actions{margin:22px 0;gap:15px;font-size:13px}
 .btn{gap:6px}
-.art{width:min(94%,425px);margin-top:28px}
+.art{width:min(94%,425px);margin-top:6px}
 .portrait{clip-path:none}
 .art span{scale:.74}
 .art .payment{left:-10%}

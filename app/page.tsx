@@ -4,7 +4,7 @@ import {Community, WhyChooseUs} from "./community";
 import Image from "next/image";
 import {useEffect,useRef,useState} from "react";
 import {GraduationCap,Send,Fingerprint,ReceiptText,Pause,Play} from "lucide-react";
-import {ArrowRight, ArrowUpRight, ArrowLeft, Download, ShieldCheck, Landmark, IndianRupee, BadgeCheck, Menu, X, ChevronDown, Store, UserRound, MapPin, Mail, Phone, ArrowUp} from "lucide-react";
+import {ArrowRight, ArrowUpRight, ArrowLeft, Download, ShieldCheck, Landmark, IndianRupee, BadgeCheck, Menu, X, ChevronDown, ChevronLeft, ChevronRight, Store, UserRound, MapPin, Mail, Phone, ArrowUp} from "lucide-react";
 
 const slides = [
   ["Digital Banking", "Services", "Our trusted financial services bring essential banking services to stores near you."],
@@ -102,9 +102,9 @@ export default function Home(){
             <a href="#services">Explore Services <ArrowRight/></a></div>
           </div>
           <div className="controls">
-            <button aria-label="Previous slide" onClick={()=>slide((index+5)%6)}><ArrowLeft/></button>
+            <button aria-label="Previous slide" onClick={()=>slide((index+5)%6)}><ArrowLeft/><ChevronLeft/></button>
             {slides.map(([t],i)=><button key={t} aria-label={t} aria-pressed={i===index} onClick={()=>slide(i)} className="dot"/>)}
-            <button aria-label="Next slide" onClick={()=>slide((index+1)%6)}><ArrowRight/></button>
+            <button aria-label="Next slide" onClick={()=>slide((index+1)%6)}><ArrowRight/><ChevronRight/></button>
             <button aria-label={playing?"Pause slides":"Play slides"} onClick={()=>setPlaying(!playing)}>{playing?<Pause/>:<Play/>}</button>
           </div>
         </div>
