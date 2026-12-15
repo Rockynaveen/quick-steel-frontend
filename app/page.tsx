@@ -2,7 +2,8 @@
 
 import {Community, WhyChooseUs} from "./community";
 import Image from "next/image";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
+import {GraduationCap,Send,Fingerprint,ReceiptText,Pause,Play} from "lucide-react";
 import {ArrowRight, ArrowUpRight, ArrowLeft, Download, ShieldCheck, Landmark, IndianRupee, BadgeCheck, Menu, X, ChevronDown, Store, UserRound, MapPin, Mail, Phone, ArrowUp} from "lucide-react";
 
 const slides = [
@@ -13,6 +14,14 @@ const slides = [
   ["Aadhaar Enabled", "Payments", "Use Aadhaar to check balances and withdraw cash at a nearby store."],
   ["Bill Payments", "& Recharges", "Manage household bills and mobile recharges in one place."]
 ];
+const artwork = [
+  ["portrait",Landmark,"Payment Successful","₹2,500.00","Secure Banking"],
+  ["hero-education",GraduationCap,"Tuition Fees","Paid","Digital Receipt"],
+  ["hero-business",Store,"Business Loan","Applied","Online Application"],
+  ["hero-transfer",Send,"Money Sent","₹5,000.00","Secure Transfer"],
+  ["hero-aadhaar",Fingerprint,"Balance Enquiry","Complete","Aadhaar Banking"],
+  ["hero-bills",ReceiptText,"Electricity Bill","Paid","Digital Receipt"]
+] as const;
 type Service = [string,string,string];
 const prime: Service[] = [
   ["Utility Bill Payments","utility-bill-payments","Pay electricity, water and mobile bills."],
@@ -42,7 +51,18 @@ export default function Home(){
   const [menu,toggle] = useState(false);
   const [open,dropdown] = useState("");
   const [title,accent,copy] = slides[index];
+  const [,SlideIcon,status,value,badge] = artwork[index];
   const dialog = useRef<HTMLDialogElement>(null);
+  const [playing,setPlaying] = useState(true);
+  useEffect(()=>{
+    if (!playing) return;
+
+    const timer = window.setInterval(()=>{
+      if (!document.hidden && !dialog.current?.open) slide(i=>(i+1)%slides.length);
+    },6000);
+    return ()=>window.clearInterval(timer);
+  },[playing,index]);
+
   const [detail, setDetail] = useState({title:"", body:""});
   function showDetail(title:string, body:string) {
     setDetail({title,body});
@@ -75,7 +95,7 @@ export default function Home(){
       <section className="hero"><div className="wrap split">
         <div className="intro">
           <div className="tag"><ShieldCheck size={18}/> Payments Made Simple</div>
-          <div key={index} className="enter" aria-live="polite">
+          <div key={index} className="enter" aria-live={playing?"off":"polite"}>
             <h1>{title}<br/><em>{accent}</em></h1>
             <p>{copy}</p>
             <div className="actions"><button className="btn" onClick={()=>showDetail(index ? title+" "+accent : "QuickSettle Prime",index ? copy : "App downloads are unavailable in this demo.")}>{index?"Learn More":"Download Now"}{index?<ArrowUpRight/>:<Download/>}</button>
@@ -85,14 +105,17 @@ export default function Home(){
             <button aria-label="Previous slide" onClick={()=>slide((index+5)%6)}><ArrowLeft/></button>
             {slides.map(([t],i)=><button key={t} aria-label={t} aria-pressed={i===index} onClick={()=>slide(i)} className="dot"/>)}
             <button aria-label="Next slide" onClick={()=>slide((index+1)%6)}><ArrowRight/></button>
+            <button aria-label={playing?"Pause slides":"Play slides"} onClick={()=>setPlaying(!playing)}>{playing?<Pause/>:<Play/>}</button>
           </div>
         </div>
         <div className="art" aria-hidden="true">
           <div className="orbit"/><div className="disc"/>
-          <Image className="portrait" src="/portrait.webp" width={909} height={1254} priority alt=""/>
-          <span className="bank"><Landmark/></span><span className="coin"><IndianRupee/></span>
-          <span className="payment"><BadgeCheck/><b>Payment Successful<small>₹2,500.00</small></b></span>
-          <span className="secure"><ShieldCheck/>Secure Banking</span>
+          {artwork.map(([photo],i)=><Image key={photo} className={index===i?"portrait selected":"portrait"}
+            src={`/${photo}.webp`} width={860} height={1100} unoptimized loading="eager"
+            fetchPriority={i===0?"high":"low"} alt=""/>)}
+          <span className="bank"><SlideIcon/></span><span className="coin"><IndianRupee/></span>
+          <span className="payment"><BadgeCheck/><b>{status}<small>{value}</small></b></span>
+          <span className="secure"><ShieldCheck/>{badge}</span>
         </div>
       </div></section>
       <section id="services" className="wrap services">
