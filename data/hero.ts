@@ -1,0 +1,66 @@
+import type { HeroSlide } from "@/types";
+
+export const HERO_SLIDE_INTERVAL_MS = 6000;
+
+export const heroSlides: HeroSlide[] = [
+  {
+    title: "Digital Banking",
+    accent: "Services",
+    copy: "Our trusted financial services bring essential banking services to stores near you.",
+    photo: "portrait",
+    icon: "landmark",
+    status: "Payment Successful",
+    value: "₹2,500.00",
+    badge: "Secure Banking",
+  },
+  {
+    title: "Education Fee",
+    accent: "Payment",
+    copy: "Pay school and college fees from your phone with QuickSettle Prime.",
+    photo: "hero-education",
+    icon: "graduation",
+    status: "Tuition Fees",
+    value: "Paid",
+    badge: "Digital Receipt",
+  },
+  {
+    title: "Business",
+    accent: "Loan",
+    copy: "Apply online for financing to grow your business.",
+    photo: "hero-business",
+    icon: "store",
+    status: "Business Loan",
+    value: "Applied",
+    badge: "Online Application",
+  },
+  {
+    title: "Domestic Money",
+    accent: "Transfer",
+    copy: "Help customers send money to bank accounts across India.",
+    photo: "hero-transfer",
+    icon: "send",
+    status: "Money Sent",
+    value: "₹5,000.00",
+    badge: "Secure Transfer",
+  },
+  {
+    title: "Aadhaar Enabled",
+    accent: "Payments",
+    copy: "Use Aadhaar to check balances and withdraw cash at a nearby store.",
+    photo: "hero-aadhaar",
+    icon: "fingerprint",
+    status: "Balance Enquiry",
+    value: "Complete",
+    badge: "Aadhaar Banking",
+  },
+  {
+    title: "Bill Payments",
+    accent: "& Recharges",
+    copy: "Manage household bills and mobile recharges in one place.",
+    photo: "hero-bills",
+    icon: "receipt",
+    status: "Electricity Bill",
+    value: "Paid",
+    badge: "Digital Receipt",
+  },
+];
