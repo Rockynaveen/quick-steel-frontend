@@ -8,6 +8,7 @@ import { PartnersSection } from "@/components/sections/PartnersSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export default function HomePage() {
   return (
@@ -24,6 +25,7 @@ export default function HomePage() {
         <ContactSection />
       </main>
       <Footer />
+      <ScrollReveal />
     </>
   );
 }

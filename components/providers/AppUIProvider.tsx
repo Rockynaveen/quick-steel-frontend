@@ -10,7 +10,6 @@ import {
   type ReactNode,
 } from "react";
 import { X } from "lucide-react";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import type { DetailContent, ServiceCategory } from "@/types";
 
 interface AppUIContextValue {
@@ -43,7 +42,6 @@ export function AppUIProvider({ children }: { children: ReactNode }) {
 
   return (
     <AppUIContext.Provider value={value}>
-      <ScrollReveal />
       {children}
       <dialog
         ref={dialogRef}

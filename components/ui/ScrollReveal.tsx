@@ -17,29 +17,35 @@ export function ScrollReveal() {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.reveal = "visible";
-            observer.unobserve(entry.target);
+    let observer: IntersectionObserver | null = null;
+    const rafId = window.requestAnimationFrame(() => {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              (entry.target as HTMLElement).dataset.reveal = "visible";
+              observer?.unobserve(entry.target);
+            }
           }
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      );
+
+      for (const el of targets) {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top < window.innerHeight * 0.92) {
+          el.dataset.reveal = "visible";
+        } else {
+          el.dataset.reveal = "hidden";
+          observer.observe(el);
         }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
-    );
-
-    for (const el of targets) {
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom < 0) {
-        el.dataset.reveal = "visible";
-      } else {
-        el.dataset.reveal = "hidden";
-        observer.observe(el);
       }
-    }
+    });
 
-    return () => observer.disconnect();
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+    };
   }, []);
 
   return null;
